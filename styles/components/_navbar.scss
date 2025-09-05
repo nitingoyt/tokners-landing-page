@@ -1,0 +1,199 @@
+@use "../globals" as globals;
+@use "../utils" as utils;
+
+.header {
+  @extend .container-fluid;
+  width: 100%;
+  padding: 1rem 1rem;
+  background-color: transparent;
+  position: absolute;
+  top: 0;
+  inset: 0;
+  margin-top: 1rem;
+  z-index: 50;
+
+  &__inner {
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 50% 35% 15%;
+    align-items: center;
+
+    @include utils.medDesktop {
+      grid-template-columns: 45% 35% 20%;
+    }
+
+    /* Small desktop  */
+    @include utils.smallDesktop {
+      grid-template-columns: 25% 50% 25%;
+    }
+
+    @include utils.tablet {
+      grid-template-columns: 1fr auto;
+    }
+  }
+
+  &__logo-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: left;
+  }
+
+  &__logo {
+    height: 32px;
+    width: auto;
+
+    @include utils.tablet {
+      height: 28px;
+    }
+  }
+
+  /* Desktop / Tablet Nav */
+  &__nav {
+    flex: 1;
+    margin-left: 2rem;
+
+    @include utils.tablet {
+      display: none;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    gap: 1.8rem;
+
+    @include utils.medDesktop {
+      gap: 1rem;
+    }
+
+    @include utils.tablet {
+      gap: 1rem;
+    }
+  }
+
+  &__menu-link {
+    font-size: 0.9rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    text-decoration: underline;
+    font-weight: globals.$fw-bold;
+    color: #fff;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #ffcc00;
+    }
+
+    @include utils.tablet {
+      font-size: 0.85rem;
+    }
+  }
+
+  /* Actions (Sign In / Sign Up) */
+  &__actions {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: flex-end;
+
+    @include utils.tablet {
+      display: none;
+    }
+  }
+
+  &__btn {
+    padding: 0.6rem 0.8rem;
+    min-width: 7rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: globals.$fw-bold;
+    text-transform: uppercase;
+    text-decoration: underline;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      text-decoration: none;
+    }
+
+    @include utils.tablet {
+      
+      min-width: auto;
+      padding: 0.9rem 0.7rem;
+      font-size: 1.5rem;
+      text-decoration: none;
+    }
+
+    &--signin {
+      background: transparent;
+      color: #fff;
+
+      &:hover {
+        background: #fff;
+        color: #111;
+      }
+    }
+
+    &--signup {
+      background: transparent;
+      color: #fff;
+
+      &:hover {
+        background: #fff;
+        color: #111;
+      }
+    }
+  }
+
+  /* Mobile Toggle (below 1024px) */
+  &__toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #111;
+    cursor: pointer;
+    z-index: 60;
+
+    @include utils.tablet {
+      display: block;
+    }
+  }
+
+  /* Fullscreen Overlay Menu */
+  &__mobile {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #2278d4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    z-index: 55;
+
+    &-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    &-link {
+      font-size: 1.5rem;
+      font-weight: globals.$fw-bold;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    &-actions {
+      display: flex;
+      flex-direction: row;
+      gap: 1rem;
+      margin-top: 2rem;
+      width: 60%;
+      max-width: 250px;
+    }
+  }
+}

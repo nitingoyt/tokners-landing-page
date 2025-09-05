@@ -1,0 +1,197 @@
+@use "../globals" as globals;
+@use "../utils" as utils;
+
+.hero {
+  @extend .container-fluid;
+  width: 100%;
+  background: #fff;
+  padding: 4rem 0;
+  position: relative;
+
+  &__inner {
+    display: flex;
+    gap: 2rem;
+    z-index: 10;
+
+    @include utils.tablet {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 3rem;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    padding-top: 10rem;
+    width: 100%;
+    gap: 1rem;
+    z-index: 10;
+
+    @include utils.tablet {
+      padding-top: 6rem;
+    }
+
+    @include utils.allMobile {
+      padding-top: 4rem;
+    }
+  }
+
+  &__small-text {
+    font-size: 1.2rem;
+    margin: 0;
+    color: #2278d4;
+    font-weight: globals.$fw-medium;
+
+    @include utils.tablet {
+      font-size: 1rem;
+    }
+
+    @include utils.allMobile {
+      font-size: 0.9rem;
+    }
+  }
+
+  &__title {
+    font-size: 3rem;
+    margin-top: 5px;
+    font-weight: globals.$fw-bold;
+    line-height: 1.3;
+    color: black;
+    width: 43%;
+
+    @include utils.smallDesktop {
+      width: 60%;
+      font-size: 2.5rem;
+    }
+
+    @include utils.tablet {
+      width: 100%;
+      font-size: 2rem;
+    }
+
+    @include utils.allMobile {
+      font-size: 1.6rem;
+    }
+  }
+
+  &__description {
+    font-size: 1rem;
+    margin-top: 4px;
+    color: #666;
+    line-height: 1.5rem;
+    width: 45%;
+
+    @include utils.smallDesktop {
+      width: 60%;
+    }
+
+    @include utils.tablet {
+      width: 100%;
+      font-size: 0.95rem;
+    }
+
+    @include utils.allMobile {
+      font-size: 0.9rem;
+    }
+  }
+
+  &__button {
+    display: inline-block;
+    background: #22c55e;
+    color: #fff;
+    border: none;
+    width: 10rem;
+    margin-top: 5px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: globals.$fw-medium;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background: #16a34a;
+    }
+
+    @include utils.tablet {
+      margin: 1rem auto 0 auto;
+    }
+  }
+
+  /* Hero Illustration */
+  &__image-wrapper {
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    top: 0rem;
+    left: 20rem;
+    z-index: 0;
+
+    @include utils.smallDesktop {
+      right: 0;
+      top: 0;
+      max-width: 600px;
+    }
+
+    @include utils.tablet {
+      position: absolute;
+      left: auto;
+      top: 0;
+    }
+
+    @include utils.allMobile {
+      max-width: 100%;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  &__image-person {
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    right: 0;
+    top: 7rem;
+    z-index: 1;
+
+    @include utils.smallDesktop {
+      max-width: 600px;
+      top: 8rem;
+    }
+
+    @include utils.tablet {
+      position: relative;
+      top: 0;
+      left: 1rem;
+      max-width: 400px;
+    }
+
+    @include utils.allMobile {
+      max-width: 100%;
+    }
+  }
+
+  &__person {
+    max-width: 900px;
+    height: auto;
+    object-fit: cover;
+
+    @include utils.smallDesktop {
+      max-width: 600px;
+    }
+
+    @include utils.tablet {
+      max-width: 400px;
+    }
+
+    @include utils.allMobile {
+      max-width: 100%;
+    }
+  }
+}
