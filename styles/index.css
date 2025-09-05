@@ -13,14 +13,14 @@ html {
   box-sizing: inherit;
 }
 
-.container, .for-us__container {
+.container, .difference__content, .for-us__container {
   width: 100%;
   max-width: 1574px;
   margin: 0 auto;
   padding: 0 2rem;
 }
 
-.container-fluid, .for-us, .hero, .header {
+.container-fluid, .difference, .for-us, .hero, .header {
   width: 100%;
   max-width: 1920px;
   margin: 0 auto;
@@ -552,4 +552,23 @@ ul {
   z-index: 0;
   -o-object-fit: contain;
      object-fit: contain;
+}
+
+.difference {
+  position: relative;
+  width: 100%;
+  color: white;
+}
+.difference__bg {
+  position: absolute;
+  top: 0;
+  inset: 0;
+  top: -15rem;
+  z-index: 0;
+}
+.difference__content {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.5fr 1fr 2fr;
+  z-index: 25;
 }/*# sourceMappingURL=index.css.map */

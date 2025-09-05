@@ -8,6 +8,9 @@ import bg from "./whopage_layer1.png";
 import image1 from "./forus_person1.png";
 import image2 from "./forus_person2.png";
 
+// difference paeg images
+import bg_diff from "./chooseus.png";
+
 const toknersData = {
   navbar: {
     logo: logo_tokners,
@@ -47,6 +50,19 @@ const toknersData = {
       description:
         "Holding social tokens allows the individual to gain access to benefits including unreleased content, private communities, direct access to celebrity, early-access to tickets and more as well as the ability to trade with other communities in order to gain access to more creator content with early token buyers being the biggest winners as the value of the token increases with more buyers.",
       image: image2,
+    },
+  },
+  difference: {
+    title: "What makes us different?",
+    bg: bg_diff,
+    icon: icon_tokners,
+    content: {
+      para1:
+        "We would only launch tokens with the express permission of the creators.",
+      para2:
+        "There are several thousand celebrities and creators on Twitter, TikTok, Instagram and YouTube with followings in the millions who we would be actively engaging before we go viral.",
+      para3:
+        "We would get them on our platform and they would see the opportunity to create a fan driven digital economy where their digital content can be traded as NFTs and their most loyal fans can have the monetary value of their creator’s currency increase significantly as they promote their digital currency across their channels while our native token holders benefit from the Tokners popularity.",
     },
   },
 };

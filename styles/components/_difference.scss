@@ -1,0 +1,29 @@
+@use "../globals" as globals;
+@use "../utils" as utils;
+
+.difference {
+  @extend .container-fluid;
+  position: relative;
+  width: 100%;
+  color: white;
+
+
+  &__bg {
+    position: absolute;
+    top: 0;
+    inset: 0;
+    top: -15rem;
+    z-index: 0
+  }
+
+  &__content {
+    @extend .container;
+    position: relative;
+    display: grid;
+    // justify-content: space-around;
+    // gap: 12rem;
+    grid-template-columns: 0.5fr 1fr 2fr;
+
+    z-index: 25;
+  }
+}
