@@ -18,14 +18,14 @@
     grid-template-columns: 50% 35% 15%;
     align-items: center;
 
-    @include utils.medDesktop {
-      grid-template-columns: 45% 35% 20%;
-    }
+    // @include utils.medDesktop {
+    //   grid-template-columns: 45% 35% 20%;
+    // }
 
     /* Small desktop  */
-    @include utils.smallDesktop {
-      grid-template-columns: 25% 50% 25%;
-    }
+    // @include utils.smallDesktop {
+    //   grid-template-columns: 25% 50% 25%;
+    // }
 
     @include utils.tablet {
       grid-template-columns: 1fr auto;

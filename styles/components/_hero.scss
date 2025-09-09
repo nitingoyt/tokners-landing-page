@@ -4,7 +4,7 @@
 .hero {
   @extend .container-fluid;
   width: 100%;
-  background: #fff;
+  
   padding: 4rem 0;
   position: relative;
 
@@ -132,7 +132,6 @@
     @include utils.smallDesktop {
       right: 0;
       top: 0;
-      max-width: 600px;
     }
 
     @include utils.tablet {
@@ -187,7 +186,7 @@
     }
 
     @include utils.tablet {
-      max-width: 400px;
+      max-width: 500px;
     }
 
     @include utils.allMobile {

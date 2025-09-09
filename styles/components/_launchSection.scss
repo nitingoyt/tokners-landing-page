@@ -1,0 +1,78 @@
+@use "../globals" as globals;
+@use "../utils" as utils;
+
+.launch {
+  @extend .container-fluid;
+  position: relative;
+  width: 100%;
+  color: black;
+  padding: 8rem 0; 
+  overflow: hidden;
+
+  &__background {
+    @extend .container-fluid;
+    position: absolute;
+    // inset: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    z-index: 0;
+    object-fit: cover;
+  }
+
+  &__inner {
+    @extend .container;
+    position: relative;
+    display: grid;
+    padding: 10rem 0;
+    grid-template-columns: 40% 60%;
+    align-items: center;
+    z-index: 10;
+
+    @include utils.tablet {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 2rem;
+    }
+  }
+
+  &__inner-left {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__title {
+    font-size: 2.2rem;
+    font-weight: globals.$fw-bold;
+    margin-bottom: 0.5rem;
+
+    @include utils.tablet {
+      font-size: 1.8rem;
+    }
+  }
+
+  &__paragraph {
+    font-size: 1rem;
+    line-height: 1.3;
+    color: #333;
+
+    @include utils.tablet {
+      font-size: 0.95rem;
+    }
+  }
+
+  &__inner-right {
+    display: flex;
+    justify-content: center;
+  }
+
+  &__rocket {
+    object-fit: cover;
+    width: 100%;
+    height: auto;
+
+    @include utils.tablet {
+      max-width: 350px;
+    }
+  }
+}

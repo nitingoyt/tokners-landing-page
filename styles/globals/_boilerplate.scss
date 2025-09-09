@@ -21,7 +21,8 @@ html {
   width: 100%;
   max-width: 1920px;
   margin: 0 auto;
-  padding: 0 1rem;
+  // padding: 0 1rem;
+  
 }
 
 // Body styles
@@ -30,6 +31,7 @@ body {
   padding: 0;
   font-family: var(--font-inter), sans-serif;
   color: var(--text-color);
+  background-color: #f7f5f9;
   line-height: 1.6;
 }
 

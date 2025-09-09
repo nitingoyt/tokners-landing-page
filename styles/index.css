@@ -13,18 +13,17 @@ html {
   box-sizing: inherit;
 }
 
-.container, .difference__content, .for-us__container {
+.container, .launch__inner, .roadmap__timeline-bg, .roadmap__timeline, .difference__content, .for-us__container {
   width: 100%;
   max-width: 1574px;
   margin: 0 auto;
   padding: 0 2rem;
 }
 
-.container-fluid, .difference, .for-us, .hero, .header {
+.container-fluid, .launch, .launch__background, .roadmap, .difference, .for-us, .hero, .header {
   width: 100%;
   max-width: 1920px;
   margin: 0 auto;
-  padding: 0 1rem;
 }
 
 body {
@@ -32,6 +31,7 @@ body {
   padding: 0;
   font-family: var(--font-inter), sans-serif;
   color: var(--text-color);
+  background-color: #f7f5f9;
   line-height: 1.6;
 }
 
@@ -83,16 +83,6 @@ ul {
   grid-template-columns: 50% 35% 15%;
   align-items: center;
   /* Small desktop  */
-}
-@media (max-width: 1439px) {
-  .header__inner {
-    grid-template-columns: 45% 35% 20%;
-  }
-}
-@media (max-width: 1199px) {
-  .header__inner {
-    grid-template-columns: 25% 50% 25%;
-  }
 }
 @media (max-width: 1023px) {
   .header__inner {
@@ -252,7 +242,6 @@ ul {
 
 .hero {
   width: 100%;
-  background: #fff;
   padding: 4rem 0;
   position: relative;
   /* Hero Illustration */
@@ -386,7 +375,6 @@ ul {
   .hero__image-wrapper {
     right: 0;
     top: 0;
-    max-width: 600px;
   }
 }
 @media (max-width: 1023px) {
@@ -447,7 +435,7 @@ ul {
 }
 @media (max-width: 1023px) {
   .hero__person {
-    max-width: 400px;
+    max-width: 500px;
   }
 }
 @media (max-width: 767px) {
@@ -463,14 +451,13 @@ ul {
 }
 .for-us__container {
   position: relative;
-  margin-top: 10rem;
+  margin-top: 15rem;
   margin-bottom: 10rem;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2rem;
   z-index: 20;
   overflow: hidden;
-  opacity: 99%;
 }
 @media (max-width: 767px) {
   .for-us__container {
@@ -557,18 +544,224 @@ ul {
 .difference {
   position: relative;
   width: 100%;
-  color: white;
+  padding-bottom: 15rem;
 }
 .difference__bg {
   position: absolute;
-  top: 0;
   inset: 0;
-  top: -15rem;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
   z-index: 0;
 }
 .difference__content {
   position: relative;
   display: grid;
-  grid-template-columns: 0.5fr 1fr 2fr;
-  z-index: 25;
+  grid-template-columns: 80px auto 1fr;
+  align-items: start;
+  gap: 6rem;
+  z-index: 1;
+}
+@media (max-width: 767px) {
+  .difference__content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 1.5rem;
+  }
+}
+.difference__icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto;
+}
+@media (max-width: 767px) {
+  .difference__icon {
+    width: 48px;
+    height: 48px;
+  }
+}
+.difference__title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+.difference__para {
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 700px;
+}
+@media (max-width: 576px) {
+  .difference__para {
+    max-width: 100%;
+  }
+}
+.difference__p1 {
+  margin-bottom: 1rem;
+}
+.difference__p2, .difference__p3 {
+  opacity: 0.9;
+  margin-bottom: 0.8rem;
+}
+
+.roadmap {
+  position: relative;
+  padding: 6rem 2rem;
+  color: #111;
+  overflow: hidden;
+  /* Timeline background line */
+}
+.roadmap__plane {
+  position: absolute;
+  top: 1rem;
+  right: 2rem;
+  width: 257px;
+  z-index: 3;
+}
+.roadmap__plane img {
+  width: 100%;
+  height: auto;
+}
+.roadmap__timeline-bg {
+  position: absolute;
+  inset: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.roadmap__timeline-bg img {
+  width: 100%;
+  height: 100%;
+}
+.roadmap__timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 767px) {
+  .roadmap__timeline {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+.roadmap__quarter {
+  text-align: left;
+}
+@media (max-width: 767px) {
+  .roadmap__quarter {
+    text-align: center;
+  }
+}
+.roadmap__header {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+}
+.roadmap__header .roadmap__quarter-text {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #16a34a;
+  margin: 0;
+}
+.roadmap__header .roadmap__year {
+  font-size: 2.1rem;
+  font-weight: 500;
+  margin: 0;
+}
+.roadmap__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.roadmap__list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+  font-size: 1.1rem;
+  color: #374151;
+}
+@media (max-width: 767px) {
+  .roadmap__list li {
+    justify-content: center;
+  }
+}
+.roadmap__number {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.launch {
+  position: relative;
+  width: 100%;
+  color: black;
+  padding: 8rem 0;
+  overflow: hidden;
+}
+.launch__background {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: auto;
+  z-index: 0;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.launch__inner {
+  position: relative;
+  display: grid;
+  padding: 10rem 0;
+  grid-template-columns: 40% 60%;
+  align-items: center;
+  z-index: 10;
+}
+@media (max-width: 1023px) {
+  .launch__inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2rem;
+  }
+}
+.launch__inner-left {
+  display: flex;
+  flex-direction: column;
+}
+.launch__title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+@media (max-width: 1023px) {
+  .launch__title {
+    font-size: 1.8rem;
+  }
+}
+.launch__paragraph {
+  font-size: 1rem;
+  line-height: 1.3;
+  color: #333;
+}
+@media (max-width: 1023px) {
+  .launch__paragraph {
+    font-size: 0.95rem;
+  }
+}
+.launch__inner-right {
+  display: flex;
+  justify-content: center;
+}
+.launch__rocket {
+  -o-object-fit: cover;
+     object-fit: cover;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 1023px) {
+  .launch__rocket {
+    max-width: 350px;
+  }
 }/*# sourceMappingURL=index.css.map */

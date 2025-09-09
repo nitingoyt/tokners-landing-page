@@ -9,7 +9,7 @@
 
   &__container {
     position: relative;
-    margin-top: 10rem;
+    margin-top: 15rem;
     margin-bottom: 10rem;
     @extend .container;
     display: grid;
@@ -17,7 +17,6 @@
     gap: 2rem;
     z-index: 20;
     overflow: hidden;
-    opacity: 99%;
 
     @include utils.allMobile {
       grid-template-columns: 1fr;
@@ -105,8 +104,6 @@
   &__background {
     position: absolute;
     bottom: 0;
-    // transform: translateX(0);
-    // transform: translateY(0);
     width: 100%;
     height: auto;
     z-index: 0;
