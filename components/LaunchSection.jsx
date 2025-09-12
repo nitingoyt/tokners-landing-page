@@ -1,11 +1,11 @@
 import Image from "next/image";
 import React from "react";
 
-const LaunchSection = ({ bg, rocket, title, paragraphs }) => {
+const LaunchSection = ({ bg, bg2, rocket, title, paragraphs }) => {
   return (
     <section className="launch">
-      {/* Background Layer */}
-      <Image src={bg} alt="bg-image" className="launch__background" />
+      {/* Top Background */}
+      <Image src={bg} alt="bg top" className="launch__background-top" />
 
       <div className="launch__inner">
         <div className="launch__inner-left">
@@ -18,9 +18,12 @@ const LaunchSection = ({ bg, rocket, title, paragraphs }) => {
         </div>
 
         <div className="launch__inner-right">
-          <Image src={rocket} alt="rocket-image" className="launch__rocket" />
+          <Image src={rocket} alt="rocket" className="launch__rocket" />
         </div>
       </div>
+
+      {/* Bottom Background */}
+      {/* <Image src={bg2} alt="bg bottom" className="launch__background-bottom" /> */}
     </section>
   );
 };

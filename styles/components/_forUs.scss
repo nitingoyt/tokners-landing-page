@@ -1,5 +1,6 @@
+@use "../globals/boilerplate";
+@use "../utils/breakpoints" as bp;
 @use "../globals" as globals;
-@use "../utils" as utils;
 
 .for-us {
   @extend .container-fluid;
@@ -8,19 +9,22 @@
   padding: 4rem 0;
 
   &__container {
-    position: relative;
-    margin-top: 15rem;
-    margin-bottom: 10rem;
     @extend .container;
+    margin: 14rem auto 10rem;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
-    z-index: 20;
-    overflow: hidden;
+    z-index: 5;
 
-    @include utils.allMobile {
+    @include bp.tablet {
+      margin: 4rem auto 4rem;
       grid-template-columns: 1fr;
       gap: 3rem;
+    }
+
+    @include bp.mobile {
+      margin: 2rem auto 2rem;
+      gap: 2rem;
     }
   }
 
@@ -30,15 +34,14 @@
     align-items: center;
     text-align: center;
     background-color: #f2f0f4;
-    color: black;
+    color: #000;
     border-radius: 12px;
+    padding: 2rem 1.5rem;
     overflow: hidden;
-    // min-height: 100%;
+    z-index: 5;
+    opacity: 99%;
 
-    &--left {
-      justify-content: flex-start;
-    }
-
+    &--left,
     &--right {
       justify-content: flex-start;
     }
@@ -49,19 +52,39 @@
     align-items: baseline;
     gap: 0.5rem;
     margin-bottom: 1rem;
+
+    @include bp.mobile {
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
   }
 
   &__title {
     font-size: 1.6rem;
     font-weight: globals.$fw-regular;
+
+    @include bp.tablet {
+      font-size: 1.4rem;
+    }
+
+    @include bp.mobile {
+      font-size: 1.2rem;
+    }
   }
 
   &__highlight--left,
   &__highlight--right {
     text-decoration: underline;
-
     font-size: 1.6rem;
     font-weight: globals.$fw-bold;
+
+    @include bp.tablet {
+      font-size: 1.4rem;
+    }
+
+    @include bp.mobile {
+      font-size: 1.2rem;
+    }
   }
 
   &__highlight--left {
@@ -77,9 +100,15 @@
     line-height: 1.6;
     max-width: 644px;
     margin: 0 auto 2rem;
+    color: #444;
 
-    @include utils.tablet {
+    @include bp.tablet {
       max-width: 100%;
+      font-size: 0.95rem;
+    }
+
+    @include bp.mobile {
+      font-size: 0.9rem;
     }
   }
 
@@ -90,15 +119,42 @@
     max-width: 320px;
     height: auto;
     margin: 0 auto;
-    @include utils.mobile {
-      width: 55%;
+
+    @include bp.tablet {
+      width: 60%;
+    }
+
+    @include bp.mobile {
+      width: 70%;
     }
   }
+
   &__image--left {
-    bottom: -6rem;
+    bottom: -6.3rem;
+
+    @include bp.smallDesktop {
+      bottom: -8rem;
+    }
+
+    @include bp.tablet {
+      bottom: -2rem;
+    }
+
+    @include bp.mobile {
+      bottom: -2rem;
+    }
   }
+
   &__image--right {
     bottom: -2rem;
+
+    @include bp.tablet {
+      bottom: -2rem;
+    }
+
+    @include bp.mobile {
+      bottom: -3rem;
+    }
   }
 
   &__background {
@@ -106,7 +162,7 @@
     bottom: 0;
     width: 100%;
     height: auto;
-    z-index: 0;
+    z-index: 1;
     object-fit: contain;
   }
 }

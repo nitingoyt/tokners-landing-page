@@ -1,78 +1,158 @@
+@use "../globals/boilerplate";
+@use "../utils/breakpoints" as bp;
 @use "../globals" as globals;
-@use "../utils" as utils;
+
 
 .launch {
   @extend .container-fluid;
   position: relative;
   width: 100%;
-  color: black;
-  padding: 8rem 0; 
+  color: #000;
+  background-color: #f2f0f4;
   overflow: hidden;
+  z-index: 5;
 
-  &__background {
-    @extend .container-fluid;
+  /* === Backgrounds === */
+  &__background-top {
     position: absolute;
-    // inset: 0;
     top: 0;
+    left: 0;
     width: 100%;
     height: auto;
     z-index: 0;
     object-fit: cover;
+    pointer-events: none;
   }
 
+
+  /* === Content Wrapper === */
   &__inner {
     @extend .container;
     position: relative;
     display: grid;
-    padding: 10rem 0;
     grid-template-columns: 40% 60%;
     align-items: center;
-    z-index: 10;
+    gap: 3rem;
+    padding: 10rem 2rem 6rem;
+    z-index: 6;
 
-    @include utils.tablet {
+    @include bp.largeDesktop {
+      padding: 8rem 2rem 5rem;
+      gap: 2.5rem;
+    }
+
+    @include bp.tablet {
       grid-template-columns: 1fr;
       text-align: center;
+      padding: 6rem 2rem 4rem;
       gap: 2rem;
+    }
+
+    @include bp.mobile {
+      padding: 4rem 1.5rem 3rem;
+      gap: 1.5rem;
     }
   }
 
+  /* === Left Side === */
   &__inner-left {
     display: flex;
     flex-direction: column;
+    margin-top: 2rem;
+    gap: 1.2rem;
+
+    @include bp.tablet {
+      align-items: center;
+    }
   }
 
   &__title {
-    font-size: 2.2rem;
+    font-size: 2.6rem;
     font-weight: globals.$fw-bold;
-    margin-bottom: 0.5rem;
+    line-height: 1.2;
 
-    @include utils.tablet {
-      font-size: 1.8rem;
+    @include bp.smallDesktop {
+      font-size: 2.3rem;
+    }
+
+    @include bp.tablet {
+      font-size: 2rem;
+    }
+
+    @include bp.mobile {
+      font-size: 1.7rem;
     }
   }
 
   &__paragraph {
     font-size: 1rem;
-    line-height: 1.3;
+    line-height: 1.6;
     color: #333;
+    max-width: 620px;
+    margin: 0;
+    font-weight: globals.$fw-lighter;
 
-    @include utils.tablet {
+    &:nth-child(2) {
+      font-weight: bold;
+    }
+    &:nth-child(5) {
+      font-weight: bold;
+    }
+
+    @include bp.tablet {
       font-size: 0.95rem;
+      max-width: 90%;
+      margin-inline: auto;
+    }
+
+    @include bp.mobile {
+      font-size: 0.9rem;
+      max-width: 100%;
     }
   }
 
+  /* === Right Side (Rocket) === */
   &__inner-right {
     display: flex;
+    margin-top: 12rem;
     justify-content: center;
+    align-items: center;
+    position: relative;
+
+    @include bp.tablet {
+      max-width: 90%;
+      margin-inline: auto;
+      margin-top: 0rem;
+
+      /* subtle fade at top on tablet */
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        width: 100%;
+        height: 25%;
+        background: linear-gradient(to bottom, #f2f0f4 0%, rgba(242, 240, 244, 0) 100%);
+        z-index: 2;
+        pointer-events: none;
+      }
+    }
+
+    @include bp.mobile {
+      max-width: 80%;
+    }
   }
 
   &__rocket {
-    object-fit: cover;
     width: 100%;
     height: auto;
+    object-fit: contain;
 
-    @include utils.tablet {
-      max-width: 350px;
+    @include bp.tablet {
+      max-width: 100%;
+    }
+
+    @include bp.mobile {
+      max-width: 100%;
     }
   }
 }

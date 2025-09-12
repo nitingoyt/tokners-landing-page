@@ -3,9 +3,11 @@ import logo_tokners from "./logo_tokners.svg";
 import hero_bg from "./Hero-layer.png";
 import hero_person from "./Header_person.png";
 import plane_icon from "./plane_icon.svg";
-import timeline_png from "./timeline_png.png";
-import rocket_img from "./rocket_png.png";
-import lauch_bg from "./Subtractpage.png";
+import timeline_png from "./timeline.jpg.png";
+import rocket_img from "./rocket_png1.png";
+import lauch_bg_top from "./Subtractpage2.png";
+import lauch_bg_bootom from "./Subtractpage3.png";
+import arrow from "./down_arrow.svg"
 
 // forus images
 import bg from "./whopage_layer1.png";
@@ -14,6 +16,21 @@ import image2 from "./forus_person2.png";
 
 // difference page images
 import bg_diff from "./chooseus.png";
+
+// presale section
+import bg_presale from "./Presale_png2.png";
+import person1_presale from "./Presale_person1.png";
+import person2_presale from "./Presale_person2.png";
+
+// footer
+import footer_bg from "./footer_bg2.png";
+import footer_logo from "./logo_tokners_footer.svg";
+import instagram from "./instagram.svg";
+import twitter from "./twitter.svg";
+import medium from "./medium.svg";
+import github from "./github.svg";
+import telegram from "./telegram.svg";
+import reddit from "./reddit.svg";
 
 const toknersData = {
   navbar: {
@@ -116,7 +133,8 @@ const toknersData = {
   },
   coming: {
     title: "Tokners is coming",
-    bg: lauch_bg,
+    bg: lauch_bg_top,
+    bg2: lauch_bg_bootom,
     rocket: rocket_img,
     paragraphs: [
       "Cryptocurrency adoption is at less than 1% of the global world population with some countries and entities actively fighting against its mass adoption and the smartest developers and nerds holding the fort.",
@@ -126,6 +144,65 @@ const toknersData = {
       "There would be new markets and advertisers who in the other world would not find home here. Like Kanye said, ‘Personalities would become the new currency, and services would be built on top of them’. Wait. Kanye didn’t exactly say that, but it sounds like something he would have said. He will say it.",
       "Currency is digital, it has been that way for a while now, but this time there would be no need for presidents to print the money, there would be people printing the money, and you would own it because it would make the most sense in the world.",
     ],
+  },
+  presale: {
+    title: "Presale Details",
+    title2: "How to buy",
+    arrow: arrow,
+    bg: lauch_bg_bootom,
+    people: {
+      person1: person1_presale,
+      person2: person2_presale,
+    },
+    phases: [
+      {
+        id: "01",
+        title: "Phase One",
+        date: "01/04/2021 - 16/04/2021",
+        rate: "1 BNB = 100000 Tokners",
+        softCap: "5000 BNB",
+        hardCap: "10000 BNB",
+      },
+      {
+        id: "02",
+        title: "Phase Two",
+        date: "02/04/2021 - 10/04/2021",
+        rate: "1 BNB = 100000 Tokners",
+        softCap: "5000 BNB",
+        hardCap: "10000 BNB",
+      },
+      {
+        id: "03",
+        title: "Phase Three",
+        date: "09/04/2021 - 16/04/2021",
+        rate: "1 BNB = 100000 Tokners",
+        softCap: "5000 BNB",
+        hardCap: "10000 BNB",
+      },
+    ],
+    howToBuy: {
+      step1:
+        "First Connect your Metamask or TrustWallet to the ‘Connect Wallet’ on the Homepage.",
+      step2:
+        "Then send minimum of 0.1 BNB or maximum of 10 BNB to the Presale wallet.",
+      step3:
+        "After you will receive your Tokners to your address within 24 hours.",
+    },
+  },
+  footer: {
+    bg: footer_bg,
+    logo: footer_logo,
+    menuItems: ["Our Team", "Tokens", "Connect Wallet", "Lightpaper"],
+    socials: [
+      { name: "Twitter", link: "https://twitter.com/", icon: twitter },
+      { name: "Telegram", link: "https://t.me/", icon: telegram },
+      { name: "Instagram", link: "https://instagram.com/", icon: instagram },
+      { name: "Medium", link: "https://medium.com/", icon: medium },
+      { name: "Github", link: "https://github.com/", icon: github },
+      { name: "Reddit", link: "https://reddit.com/", icon: reddit },
+    ],
+    copyright: "© 2021 Tokners. All rights reserved.",
+    designCredit: "Design by Oleg Kulev",
   },
 };
 

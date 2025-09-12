@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
-import { Menu, X } from "lucide-react"; 
+import { Menu, X } from "lucide-react";
 
 const Navbar = ({ logo, menuItems, sign }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -30,8 +30,12 @@ const Navbar = ({ logo, menuItems, sign }) => {
 
         {/* Actions (Desktop) */}
         <div className="header__actions">
-          <button className="header__btn header__btn--signin">{sign.text1}</button>
-          <button className="header__btn header__btn--signup">{sign.text2}</button>
+          <button className="header__btn header__btn--signin">
+            {sign.text1}
+          </button>
+          <button className="header__btn header__btn--signup">
+            {sign.text2}
+          </button>
         </div>
 
         {/* Mobile Toggle */}
@@ -50,15 +54,23 @@ const Navbar = ({ logo, menuItems, sign }) => {
           <ul className="header__mobile-menu">
             {menuItems.map((item, index) => (
               <li key={index} className="header__mobile-item">
-                <Link href="#" className="header__mobile-link" onClick={() => setIsOpen(false)}>
+                <Link
+                  href="#"
+                  className="header__mobile-link"
+                  onClick={() => setIsOpen(false)}
+                >
                   {item}
                 </Link>
               </li>
             ))}
           </ul>
           <div className="header__mobile-actions">
-            <button className="header__btn header__btn--signin">{sign.text1}</button>
-            <button className="header__btn header__btn--signup">{sign.text2}</button>
+            <button className="header__btn header__btn--signin">
+              {sign.text1}
+            </button>
+            <button className="header__btn header__btn--signup">
+              {sign.text2}
+            </button>
           </div>
         </div>
       )}

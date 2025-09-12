@@ -1,0 +1,407 @@
+@use "../globals/boilerplate";
+@use "../utils/breakpoints" as bp;
+@use "../globals" as globals;
+
+// .presale {
+//   @extend .container-fluid;
+//   position: relative;
+//   width: 100%;
+//   height: 100%;
+//   color: #fff;
+//   padding: 18rem 2rem 8rem 2rem;
+//   overflow: visible;
+
+//   @include bp.mobile {
+//     padding: 2rem 1rem 22% 1rem;
+//   }
+
+//   &__bg {
+//     position: absolute;
+//     top: -15rem;
+//     left: 0;
+//     right: 0;
+//     width: 100%;
+//     height: 100%;
+//     object-fit: cover;
+//     z-index: 1;
+//     pointer-events: none;
+//   }
+
+//   &__inner {
+//     @extend .container;
+//     position: relative;
+//     z-index: 10;
+//     display: flex;
+//     flex-direction: column;
+//     align-items: center;
+//     gap: 4rem;
+
+//     @include bp.tablet {
+//       gap: 3rem;
+//     }
+
+//     @include bp.mobile {
+//       gap: 2rem;
+//       padding: 0 1rem;
+//     }
+//   }
+
+//   &__title {
+//     font-size: 3rem;
+//     text-align: center;
+
+//     @include bp.tablet {
+//       font-size: 2.2rem;
+//     }
+
+//     @include bp.mobile {
+//       font-size: 1.8rem;
+//     }
+//   }
+
+//   &__cards-section {
+//     display: flex;
+//     width: 100%;
+//     justify-content: center;
+//     gap: 2rem;
+//     flex-direction: row;
+//     margin-top: 3rem;
+//     position: relative;
+//     z-index: 10;
+//     color: black;
+
+//     @include bp.medDesktop {
+//       flex-direction: column;
+//       justify-content: center;
+//       align-items: center;
+//     }
+
+//     .presale_card-container {
+//       position: relative;
+//       background: globals.$white;
+//       padding: 10rem 2rem;
+//       border-radius: 1.5rem;
+//       box-shadow: 0 4px 12px #0000001a;
+//       flex: 1 1 250px;
+//       width: 100%;
+//       max-width: 511px;
+//       max-height: 585px;
+//       text-align: center;
+//       transition: transform 0.3s ease;
+
+//       &:nth-child(2) {
+//         top: 3rem;
+
+//         @include bp.tablet {
+//           top: 0;
+//         }
+//       }
+
+//       &:last-child {
+//         @include bp.medDesktop {
+//           top: 6rem;
+//         }
+
+//         @include bp.tablet {
+//           top: 0;
+//         }
+//       }
+
+//       &:hover {
+//         transform: translateY(-5px);
+//       }
+
+//       h2 {
+//         margin-bottom: 0.5rem;
+//         font-size: 2rem;
+//       }
+
+//       p {
+//         font-size: 1rem;
+
+//         &:nth-child(3) {
+//           margin-top: 4rem;
+//           font-size: 1.3rem;
+//         }
+//       }
+//     }
+//   }
+
+//   &__figures {
+//     position: absolute;
+//     left: 50%;
+//     transform: translateX(-50%);
+//     top: 35rem;
+//     display: flex;
+//     gap: 22rem;
+//     align-items: center;
+//     z-index: 15;
+
+//     img {
+//       max-width: 249px;
+//       height: auto;
+
+//       @include bp.tablet {
+//         max-width: 150px;
+//       }
+
+//       @include bp.mobile {
+//         display: none;
+//       }
+//     }
+
+//     &-left,
+//     &-right {
+//       position: relative;
+//       z-index: 15;
+//       display: flex;
+//       align-items: center;
+//     }
+//   }
+
+//   &__bottom {
+//     position: relative;
+//     max-width: 800px;
+//     text-align: center;
+//     align-items: center;
+//     justify-content: center;
+//     z-index: 10;
+//     display: flex;
+//     flex-direction: column;
+//     gap: 1rem;
+//     margin-top: 4rem;
+
+//     @include bp.largeDesktop {
+//       line-height: 1px;
+//       margin-top: 2rem;
+//     }
+
+//     h3 {
+//       font-size: 2.2rem;
+
+//       @include bp.largeDesktop {
+//         font-size: 2rem;
+//       }
+
+//       @include bp.mobile {
+//         font-size: 1.6rem;
+//       }
+//     }
+
+//     p {
+//       font-size: 1rem;
+
+//       @include bp.mobile {
+//         font-size: 0.9rem;
+//       }
+//     }
+//   }
+// }
+
+.presale {
+  @extend .container-fluid;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+  margin-top: 0rem;
+  padding: 15rem 2rem 12rem 2rem;
+  overflow: visible;
+  z-index: 2;
+  background: linear-gradient(115deg, #ed374d 0%, #fa793f 51%, #f7f651 100%);
+
+  @include bp.tablet {
+    padding: 10rem 2rem 12rem 2rem;
+  }
+  @include bp.mobile {
+    padding: 5rem 2rem 12rem 2rem;
+  }
+
+  &__bg {
+    position: absolute;
+    top: -0.1rem;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  &__inner {
+    @extend .container;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4rem;
+
+    @include bp.tablet {
+      gap: 3rem;
+    }
+
+    @include bp.mobile {
+      gap: 2rem;
+      padding: 0 1rem;
+    }
+  }
+
+  &__title {
+    font-size: 3rem;
+    text-align: center;
+
+    @include bp.tablet {
+      font-size: 2.2rem;
+    }
+
+    @include bp.mobile {
+      font-size: 1.8rem;
+    }
+  }
+
+  &__cards-section {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: 2rem;
+    flex-direction: row;
+    margin-top: 3rem;
+    position: relative;
+    z-index: 10;
+    color: black;
+
+    @include bp.medDesktop {
+      margin-top: 0;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .presale_card-container {
+      position: relative;
+      background: globals.$white;
+      padding: 10rem 2rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 12px #0000001a;
+      flex: 1 1 250px;
+      width: 100%;
+      max-width: 511px;
+      max-height: 585px;
+      text-align: center;
+      transition: transform 0.3s ease;
+
+      &:nth-child(2) {
+        top: 3rem;
+
+        @include bp.tablet {
+          top: 0;
+        }
+      }
+
+      &:last-child {
+        @include bp.medDesktop {
+          top: 6rem;
+        }
+
+        @include bp.tablet {
+          top: 0;
+        }
+      }
+
+      &:hover {
+        transform: translateY(-5px);
+      }
+
+      h2 {
+        margin-bottom: 0.5rem;
+        font-size: 2rem;
+      }
+
+      p {
+        font-size: 1rem;
+
+        &:nth-child(3) {
+          margin-top: 4rem;
+          font-size: 1.3rem;
+        }
+      }
+    }
+  }
+
+  &__figures {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 35rem;
+    display: flex;
+    gap: 22rem;
+    align-items: center;
+    z-index: 15;
+
+    img {
+      max-width: 249px;
+      height: auto;
+
+      @include bp.tablet {
+        max-width: 150px;
+      }
+
+      @include bp.mobile {
+        display: none;
+      }
+    }
+
+    &-left,
+    &-right {
+      position: relative;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  &__bottom {
+    position: relative;
+    // max-width: 800px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 4rem;
+
+    @include bp.largeDesktop {
+      line-height: 1px;
+      margin-top: 3rem;
+    }
+    @include bp.tablet {
+      line-height: 1px;
+      margin-top: 0rem;
+      width: 100%;
+    }
+
+    h3 {
+      font-size: 2.2rem;
+
+      @include bp.largeDesktop {
+        font-size: 2rem;
+      }
+
+      @include bp.mobile {
+        font-size: 1.6rem;
+      }
+    }
+
+    p {
+      font-size: 1rem;
+
+      @include bp.mobile {
+        font-size: 0.9rem;
+      }
+    }
+  }
+}
