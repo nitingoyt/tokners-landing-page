@@ -8,6 +8,14 @@
   width: 100%;
   padding: 4rem 0;
 
+  @include bp.tablet {
+    padding: 3rem 0;
+  }
+  
+  @include bp.mobile {
+    padding: 2rem 0;
+  }
+
   &__container {
     @extend .container;
     margin: 14rem auto 10rem;
@@ -15,6 +23,10 @@
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
     z-index: 5;
+
+    @include bp.smallDesktop {
+      margin: 10rem auto 7rem;
+    }
 
     @include bp.tablet {
       margin: 4rem auto 4rem;
@@ -159,7 +171,7 @@
 
   &__background {
     position: absolute;
-    bottom: 0;
+    bottom: -0.1rem;
     width: 100%;
     height: auto;
     z-index: 1;

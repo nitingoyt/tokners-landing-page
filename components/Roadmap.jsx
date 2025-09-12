@@ -10,10 +10,9 @@ const Roadmap = ({ plane_icon, timeline_png, quarters }) => {
       </div>
 
       {/* Timeline background line */}
-      <div className="roadmap__timeline-line"></div>
-
 
       {/* Quarters */}
+      <div className="roadmap__timeline-line"></div>
       <div className="roadmap__timeline">
         {quarters.map((q, idx) => (
           <div className="roadmap__quarter" key={idx}>
@@ -26,7 +25,7 @@ const Roadmap = ({ plane_icon, timeline_png, quarters }) => {
                 src={timeline_png}
                 alt="timeline"
                 fill
-                style={{ objectFit: "contain" }}
+                // style={{ objectFit: "contain" }}
               />
             </div>
 

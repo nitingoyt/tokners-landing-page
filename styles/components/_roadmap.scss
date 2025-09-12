@@ -12,6 +12,9 @@
   @include bp.tablet {
     padding: 3rem 2rem;
   }
+  @include bp.mobile {
+    padding: 3rem 1.5rem;
+  }
 
   &__plane {
     position: absolute;
@@ -19,6 +22,11 @@
     right: 4rem;
     width: 180px;
     z-index: 3;
+
+    @include bp.mobile {
+      top: 0;
+      right: 0;
+    }
 
     img {
       width: 100%;
@@ -28,12 +36,38 @@
   }
 
   // dotted line
+
+  /* Timeline grid */
+  &__timeline {
+    @extend .container;
+    position: relative;
+    margin-top: 5rem;
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+    z-index: 1;
+
+    @include bp.tablet {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      padding-inline: 2rem;
+    }
+
+    @include bp.mobile {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding-inline: 1rem;
+    }
+  }
+
   &__timeline-line {
     position: absolute;
-    top: 19.2rem;
-    left: 16.8rem;
-    width: 65%;
-    // height: 1px;
+    top: 51%;
+    left: 0;
+    // right: 12%;
+    width: 100%;
+    transform: translateX(15%);
     border-bottom: 1.6px dotted #d9d7db;
     z-index: 0;
 
@@ -44,58 +78,31 @@
       height: 70%;
       width: 0;
     }
-  }
 
-  // Curve img part
-  &__timeline-bg {
-    position: absolute;
-    top: 4.5rem;
-    right: -2rem;
-    width: 650px;
-    height: 60px;
-    z-index: 0;
-
-    @include bp.tablet {
-      rotate: 90deg;
-      top: 3rem;
-      left: -23.2rem;
-      // width: 650px;
-      height: 60px;
-    }
-
-    img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-  }
-
-  /* Timeline grid */
-  &__timeline {
-    @extend .container;
-    position: relative;
-    margin-top: 5rem;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 3rem;
-    z-index: 1;
-
-    @include bp.tablet {
-      grid-template-columns: 1fr;
-      gap: 4rem;
-      padding-inline: 8rem;
+    @include bp.mobile {
+      top: 13rem;
+      left: 3rem;
+      border-left: 2.6px dotted #d9d7db;
+      height: 70%;
+      width: 0;
     }
   }
 
   &__quarter {
     text-align: left;
     position: relative;
+
+    @include bp.tablet {
+      text-align: center;
+    }
+
+    @include bp.mobile {
+      text-align: center;
+    }
   }
 
   &__header {
     margin-bottom: 2rem;
-    padding-bottom: 2rem;
-    // border-bottom: 1px dashed #e5e7eb;
 
     .roadmap__quarter-text {
       font-size: 1rem;
@@ -104,6 +111,10 @@
       margin: 0;
       text-transform: uppercase;
       letter-spacing: 1px;
+
+      @include bp.mobile {
+        font-size: 0.9rem;
+      }
     }
 
     .roadmap__year {
@@ -111,26 +122,86 @@
       font-weight: globals.$fw-bold;
       margin: 0;
       color: #111827;
+
+      @include bp.tablet {
+        font-size: 1.8rem;
+      }
+
+      @include bp.mobile {
+        font-size: 1.6rem;
+      }
+    }
+  }
+
+  // Curve img part
+  &__timeline-bg {
+    position: relative;
+    top: 0;
+    left: 2rem;
+    width: 60px;
+    height: 65px;
+    z-index: 1;
+
+    @include bp.tablet {
+      rotate: 90deg;
+      top: -4rem;
+      left: 1.3rem;
+    }
+
+    @include bp.mobile {
+      rotate: 90deg;
+      left: 0.8rem;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
     }
   }
 
   &__list {
     list-style: none;
     margin-top: 3.1rem;
-    padding: 0;
+    padding: 0.5rem;
+
+    @include bp.tablet {
+      margin: auto;
+    }
+
+    @include bp.mobile {
+      margin: auto;
+    }
 
     li {
       display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.6rem;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-bottom: 0.8rem;
       font-size: 0.95rem;
       color: #374151;
-      line-height: 1.4;
+      line-height: 1.5;
+      padding-left: 1rem;
 
       @include bp.tablet {
-        justify-content: start;
-        text-align: start;
+        margin-top: 0rem;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        justify-content: center;
+        text-align: left;
+      }
+
+      @include bp.mobile {
+        font-size: 0.85rem;
+        justify-content: center;
+        line-height: 1.6;
+        gap: 0.5rem;
+        margin-bottom: 0.6rem;
+      }
+
+      @include bp.smallmobile {
+        justify-content: flex-start;
       }
     }
   }
@@ -139,5 +210,13 @@
     font-size: 0.8rem;
     font-weight: globals.$fw-bold;
     color: #2563eb;
+
+    @include bp.tablet {
+      font-size: 0.75rem;
+    }
+
+    @include bp.mobile {
+      font-size: 0.7rem;
+    }
   }
 }

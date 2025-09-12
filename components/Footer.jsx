@@ -5,7 +5,7 @@ import React from "react";
 const Footer = ({ bg, logo, menuItems, socials, copyright }) => {
   return (
     <footer className="footer">
-      <Image src={bg} alt="footer background" className="footer__bg" />
+      <Image src={bg} alt="footer background" className="footer__bg-top" />
       <div className="footer__inner">
         {/* Navigation Menu */}
         <nav className="footer__nav">

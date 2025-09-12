@@ -80,6 +80,12 @@ $bp-lg-max: ($bp-xl - 1px); // Up to desktops
 $bp-xl-max: ($bp-xxl - 1px); // Up to 2K
 $bp-xxl-max: ($bp-xxxl - 1px); // Up to 1920px
 
+// small mobiles
+@mixin smallmobile {
+  @media (max-width: ($bp-sm - 176px)) {
+    @content;
+  }
+}
 
 // Mobile only
 @mixin mobile {
