@@ -843,11 +843,25 @@ ul {
 .roadmap__timeline-line {
   position: absolute;
   top: 51%;
-  left: 0;
-  width: 100%;
+  left: 5rem;
+  width: 70%;
   transform: translateX(15%);
-  border-bottom: 1.6px dotted #d9d7db;
+  border-bottom: 2px solid transparent;
+  -o-border-image: repeating-linear-gradient(to right, #d9d7db 0 2px, transparent 2px 8px) 1;
+     border-image: repeating-linear-gradient(to right, #d9d7db 0 2px, transparent 2px 8px) 1;
   z-index: 0;
+}
+@media screen and (max-width: 1440px) {
+  .roadmap__timeline-line {
+    top: 49%;
+  }
+}
+@media screen and (max-width: 1024px) {
+  .roadmap__timeline-line {
+    top: 41.5%;
+    transform: translateX(10%);
+    width: 75%;
+  }
 }
 @media (max-width: 1023px) {
   .roadmap__timeline-line {
