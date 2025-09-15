@@ -114,6 +114,11 @@ ul {
   display: flex;
   gap: 2rem;
 }
+@media (max-width: 1919px) {
+  .header__menu {
+    gap: 0.7rem;
+  }
+}
 @media (max-width: 1439px) {
   .header__menu {
     gap: 1rem;
@@ -143,7 +148,7 @@ ul {
 }
 .header__actions {
   display: flex;
-  gap: 1rem;
+  padding: 0.5rem;
   justify-content: flex-end;
 }
 @media (max-width: 1023px) {
@@ -295,7 +300,7 @@ ul {
 }
 @media (max-width: 767px) {
   .hero__content {
-    padding-top: 4rem;
+    padding-top: 12rem;
   }
 }
 .hero__small-text {
@@ -451,7 +456,6 @@ ul {
     top: 0;
     left: 4rem;
     max-width: 400px;
-    overflow: hidden;
   }
   .hero__image-person::before {
     content: "";
@@ -677,6 +681,11 @@ ul {
   padding: 6rem 0 15rem;
   overflow: hidden;
 }
+@media (max-width: 1919px) {
+  .difference {
+    padding: 0rem 0 15rem;
+  }
+}
 @media (max-width: 1023px) {
   .difference {
     padding: 6rem 0 10rem;
@@ -854,6 +863,7 @@ ul {
 @media screen and (max-width: 1440px) {
   .roadmap__timeline-line {
     top: 49%;
+    left: 0;
   }
 }
 @media screen and (max-width: 1024px) {
@@ -861,6 +871,12 @@ ul {
     top: 41.5%;
     transform: translateX(10%);
     width: 75%;
+  }
+}
+@media (max-width: 1919px) {
+  .roadmap__timeline-line {
+    top: 49%;
+    left: 0;
   }
 }
 @media (max-width: 1023px) {
@@ -877,7 +893,7 @@ ul {
     top: 13rem;
     left: 3rem;
     border-left: 2.6px dotted #d9d7db;
-    height: 70%;
+    height: 85%;
     width: 0;
   }
 }

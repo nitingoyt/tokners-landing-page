@@ -45,7 +45,7 @@
     }
 
     @include bp.mobile {
-      padding-top: 4rem;
+      padding-top: 12rem;
     }
   }
 
@@ -194,7 +194,7 @@
       top: 0;
       left: 4rem;
       max-width: 400px;
-      overflow: hidden;
+      // overflow: hidden;
 
       &::before {
         content: "";

@@ -53,6 +53,10 @@
     display: flex;
     gap: 2rem;
 
+    @include bp.largeDesktop {
+      gap: 0.7rem;
+    }
+
     @include bp.medDesktop {
       gap: 1rem;
     }
@@ -83,7 +87,7 @@
 
   &__actions {
     display: flex;
-    gap: 1rem;
+    padding: 0.5rem;
     justify-content: flex-end;
 
     @include bp.tablet {

@@ -9,6 +9,11 @@
   padding: 6rem 0 15rem;
   overflow: hidden;
   
+  @include bp.largeDesktop {
+    padding: 0rem 0 15rem;
+
+  }
+  
   @include bp.tablet {
     padding: 6rem 0 10rem;
     
