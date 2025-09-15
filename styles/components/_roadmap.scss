@@ -35,7 +35,6 @@
     }
   }
 
-
   /* Timeline grid */
   &__timeline {
     @extend .container;
@@ -76,22 +75,20 @@
       1;
     z-index: 0;
 
-    
-
     @media screen and (max-width: 1440px) {
       top: 49%;
       left: 0;
     }
     @media screen and (max-width: 1024px) {
       top: 41.5%;
-      transform: translateX(10%);
+      transform: translateX(18%);
       width: 75%;
     }
 
-    @include bp.largeDesktop {
-      top:49%;
-      left:0;
-    }
+    // @include bp.largeDesktop {
+    //   top: 49%;
+    //   left: 0;
+    // }
 
     @include bp.tablet {
       top: 14rem;
